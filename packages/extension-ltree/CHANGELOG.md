@@ -1,5 +1,14 @@
 # prisma-ltree
 
+## 0.9.0
+
+### Minor Changes
+
+- 1ab04ac: Upgrade Prisma SPI support to `@prisma/orm-*` `8.0.0-rc.25` and `prisma@8.0.0-rc.36`.
+  
+  Also align the pack with the upstream `rc.25` dependency floor by bumping `arktype`,
+  and update the family-tree example's Postgres driver pins for the new peer requirements.
+
 ## 0.8.0
 
 ### Minor Changes
