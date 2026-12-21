@@ -1,6 +1,5 @@
 import type { PostgresContract } from "@prisma/orm-target-postgres/target/types";
-import { UNBOUND_DOMAIN_NAMESPACE_ID } from "@prisma/orm-framework/contract/types";
-import { UNBOUND_NAMESPACE_ID } from "@prisma/orm-framework/components/ir";
+import { UNBOUND_NAMESPACE_ID } from "@prisma/orm-framework/contract";
 import type { AnyExpression, LoweredStatement } from "@prisma/orm-family-sql/relational-core/ast";
 import { ColumnRef } from "@prisma/orm-family-sql/relational-core/ast";
 import { PostgresContractSerializer } from "@prisma/orm-target-postgres/target/runtime";
@@ -49,7 +48,7 @@ export function createLtreeContract(): PostgresContract {
         },
       },
     },
-    domain: { namespaces: { [UNBOUND_DOMAIN_NAMESPACE_ID]: { models: {} } } },
+    domain: { namespaces: { [UNBOUND_NAMESPACE_ID]: { models: {} } } },
   }) as PostgresContract;
 }
 

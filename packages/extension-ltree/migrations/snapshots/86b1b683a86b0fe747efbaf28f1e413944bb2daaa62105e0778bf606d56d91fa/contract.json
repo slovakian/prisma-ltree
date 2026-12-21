@@ -34,17 +34,17 @@
   "roots": {},
   "storage": {
     "namespaces": {
-      "__unbound__": {
+      "unbound": {
         "entries": {
           "extension": { "ltree": { "kind": "extension", "name": "ltree" } },
           "table": {}
         },
-        "id": "__unbound__",
+        "id": "unbound",
         "kind": "postgres-unbound-schema"
       },
       "public": { "entries": { "table": {} }, "id": "public", "kind": "postgres-schema" }
     },
-    "storageHash": "2f08f3d85c444fc37c64ae0b5191470d1f989efca24bfc824719f28eab04da80",
+    "storageHash": "86b1b683a86b0fe747efbaf28f1e413944bb2daaa62105e0778bf606d56d91fa",
     "types": {
       "ltree": { "codecId": "pg/ltree@1", "dataType": "ltree/ltree", "kind": "codec-instance" },
       "ltreeArray": {

@@ -1,5 +1,5 @@
 import type { CodecRef } from "@prisma/orm-framework/components/codec";
-import { createSqlOperationRegistry } from "@prisma/orm-family-sql/operations";
+import { createOperationRegistry } from "@prisma/orm-framework/operations";
 import { OperationExpr, ParamRef } from "@prisma/orm-family-sql/relational-core/ast";
 import { describe, expect, it } from "vite-plus/test";
 import ltreeRuntimeDescriptor from "../src/exports/runtime";
@@ -218,12 +218,16 @@ describe("prisma-ltree operations", () => {
 
   it("operations can be registered in registry", () => {
     const operations = ltreeRuntimeDescriptor.queryOperations!();
-    const registry = createSqlOperationRegistry();
+    const registry = createOperationRegistry();
     for (const [name, op] of Object.entries(operations)) {
-      registry.register(name, op);
+      registry.register(name, op, "prisma-ltree");
     }
-    const entries = registry.entries();
-    expect(entries["isAncestorOf"]).toBeDefined();
+    const settled = registry.settle([
+      { codecId: "pg/ltree@1", traits: [] },
+      { codecId: "pg/ltree-array@1", traits: [] },
+    ]);
+    expect(settled.byName.get("isAncestorOf")).toBeDefined();
+    expect(settled.byCodecId.get("pg/ltree@1")?.get("isAncestorOf")).toBeDefined();
   });
 
   it("descriptor materializes a runtime codec when its factory is called", () => {
