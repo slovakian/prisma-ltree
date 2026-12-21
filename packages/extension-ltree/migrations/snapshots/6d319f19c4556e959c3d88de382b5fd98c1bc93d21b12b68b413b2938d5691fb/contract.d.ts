@@ -26,10 +26,10 @@ import type {
 } from "@prisma/orm-postgres/contract/types";
 
 export type StorageHash =
-  StorageHashBase<"5842622c2779cd02acd640ab4a5c8979fc94a2af8ed034222391fbd4f7cb3706">;
+  StorageHashBase<"6d319f19c4556e959c3d88de382b5fd98c1bc93d21b12b68b413b2938d5691fb">;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
-  ProfileHashBase<"3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2">;
+  ProfileHashBase<"fecd93256c61370ee1f76583ffac0876890b6efb0fc1fe029ff49aa09b8a329f">;
 
 export type CodecTypes = PgTypes;
 export type LaneCodecTypes = CodecTypes;
@@ -90,23 +90,13 @@ type ContractBase = Omit<
       };
     };
   };
-  readonly capabilities: {
-    readonly postgres: {
-      readonly distinctOn: true;
-      readonly jsonAgg: true;
-      readonly lateral: true;
-      readonly limit: true;
-      readonly orderBy: true;
-      readonly returning: true;
-    };
-    readonly sql: {
-      readonly defaultInInsert: true;
-      readonly enums: true;
-      readonly lateral: true;
-      readonly returning: true;
-      readonly scalarList: true;
-    };
-  };
+  readonly requiredCapabilities: readonly (
+    | "db.defaultInInsert"
+    | "db.distinctOn"
+    | "db.lateral"
+    | "db.returning"
+    | "db.scalarList"
+  )[];
   readonly extensions: {};
   readonly meta: {};
 

@@ -16,16 +16,21 @@ Whichever lane you author in, add `ltree` to `extensions` in `prisma.config.ts` 
 
 ```typescript title="prisma.config.ts"
 import { definePrismaConfig } from "prisma/config";
-import { defineConfig as ormConfig } from "@prisma/orm-postgres/config";
+import { defineConfig as ormConfig, postgres15, postgresDriver } from "@prisma/orm-postgres/config";
 import ltree from "prisma-ltree/control";
 
 export default definePrismaConfig({
   orm: ormConfig({
-    contract: "./contract.prisma", // or "./contract.ts"
+    contract: {
+      path: "./contract.prisma",
+      requiredCapabilities: [...postgres15, ...postgresDriver],
+    },
     extensions: [ltree],
   }),
 });
 ```
+
+A TypeScript contract path (`"./contract.ts"`) lists `requiredCapabilities` in `defineContract` instead of in this config entry.
 
 Omitting `ltree` from `extensions` while a `contract.prisma` references `ltree.Ltree()` fails emit with `PSL_UNSUPPORTED_NAMED_TYPE_CONSTRUCTOR`.
 
@@ -63,12 +68,13 @@ The parentheses are **required**, even though these constructors take no argumen
 ## TypeScript
 
 ```typescript title="contract.ts"
-import { defineContract } from "@prisma/orm-postgres/contract-builder";
+import { defineContract, postgres15, postgresDriver } from "@prisma/orm-postgres/contract-builder";
 import ltree from "prisma-ltree/pack";
 
 export const contract = defineContract(
   {
     extensions: { ltree },
+    requiredCapabilities: [...postgres15, ...postgresDriver],
   },
   ({ field, model, type }) => {
     const types = {

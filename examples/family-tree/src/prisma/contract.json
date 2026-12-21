@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
     "taxon": {
       "model": "Taxon",
@@ -207,10 +207,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "fdc2b560d5074fbe4bf9b64520754d5cd0c42095cfaed234013fbe50f5f102d9"
+    "storageHash": "d3c62ac5e8b62d24cfcde7b89a7611845f893300e00fb78fd7e35782037bf646"
   },
   "execution": {
-    "executionHash": "21ae50faa9b7f351acd36d70398e24ff6d5c92eb08cfda85753524a43fa74f75",
+    "executionHash": "95ce444146002c55cebc38c71b11a031d368fabf66daaf4839345f2e2d022965",
     "mutations": {
       "defaults": [
         {
@@ -227,69 +227,34 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "ltree.path": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
   "extensions": {
     "ltree": {
-      "capabilities": {
-        "postgres": {
-          "ltree.path": true
-        }
-      },
       "familyId": "sql",
       "id": "ltree",
       "kind": "extension",
       "targetId": "postgres",
-      "types": {
-        "codecTypes": {
-          "import": {
-            "alias": "LtreeTypes",
-            "named": "CodecTypes",
-            "package": "prisma-ltree/codec-types"
-          },
-          "typeImports": [
-            {
-              "alias": "Ltree",
-              "named": "Ltree",
-              "package": "prisma-ltree/codec-types"
-            }
-          ]
-        },
-        "queryOperationTypes": {
-          "import": {
-            "alias": "LtreeQueryOperationTypes",
-            "named": "QueryOperationTypes",
-            "package": "prisma-ltree/operation-types"
-          }
-        }
-      },
       "version": "0.1.0"
     }
   },

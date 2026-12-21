@@ -1,12 +1,7 @@
-import { EMPTY_CONTRACT_HASH } from "@prisma/orm-toolchain/migration-tools/constants";
 import { computeMigrationHash } from "@prisma/orm-toolchain/migration-tools/hash";
-import {
-  findPathWithDecision,
-  reconstructGraph,
-} from "@prisma/orm-toolchain/migration-tools/migration-graph";
 import { assertDescriptorSelfConsistency } from "@prisma/orm-toolchain/migration-tools/spaces";
 import { UNBOUND_NAMESPACE_ID } from "@prisma/orm-framework/components/ir";
-import { sqlContractCanonicalizationHooks } from "@prisma/orm-family-sql/contract/canonicalization-hooks";
+import { normalizeSqlStorage } from "@prisma/orm-family-sql/contract/normal-form";
 import { describe, expect, it } from "vite-plus/test";
 import searchPathInstallOps from "../migrations/20261111T1908_install_ltree_on_search_path/ops.json" with { type: "json" };
 import { LTREE_ARRAY_CODEC_ID, LTREE_CODEC_ID } from "../src/core/constants";
@@ -148,13 +143,12 @@ describe("prisma-ltree extension descriptor (contract-space package layout)", ()
   });
 
   it("takes an empty database to the head through the one-step migration", () => {
-    const graph = reconstructGraph(space.migrations.map((m) => ({ ...m, dirPath: m.dirName })));
-    const outcome = findPathWithDecision(graph, EMPTY_CONTRACT_HASH, headHash, {
-      required: new Set(space.headRef.invariants),
-    });
-    expect(
-      outcome.kind === "ok" ? outcome.decision.selectedPath.map((edge) => edge.dirName) : outcome,
-    ).toEqual([LTREE_SEARCH_PATH_INSTALL_MIGRATION_NAME]);
+    const fromEmpty = space.migrations.filter(
+      (migration) => migration.metadata.from === null && migration.metadata.to === headHash,
+    );
+    expect(fromEmpty.map((migration) => migration.dirName)).toEqual([
+      LTREE_SEARCH_PATH_INSTALL_MIGRATION_NAME,
+    ]);
   });
 
   it("points the head ref at the contract and requires no invariant", () => {
@@ -199,11 +193,9 @@ describe("prisma-ltree extension descriptor (contract-space package layout)", ()
     expect(() =>
       assertDescriptorSelfConsistency({
         extensionId: LTREE_SPACE_ID,
-        target: space.contractJson.target,
-        targetFamily: space.contractJson.targetFamily,
-        storage: space.contractJson.storage as unknown as Record<string, unknown>,
+        contractJson: space.contractJson,
         headRefHash: space.headRef.hash,
-        ...sqlContractCanonicalizationHooks,
+        normalizeStorage: normalizeSqlStorage,
       }),
     ).not.toThrow();
   });

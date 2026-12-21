@@ -362,11 +362,6 @@ const ltreePackMetaBase = {
   familyId: "sql",
   targetId: "postgres",
   version: "0.1.0",
-  capabilities: {
-    postgres: {
-      "ltree.path": true,
-    },
-  },
   authoring: {
     type: ltreeAuthoringTypes,
   },
