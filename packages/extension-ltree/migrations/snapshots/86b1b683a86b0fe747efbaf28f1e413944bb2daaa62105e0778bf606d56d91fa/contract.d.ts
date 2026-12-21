@@ -17,7 +17,7 @@ import type {
   TypeMaps as TypeMapsType,
 } from "@prisma/orm-postgres/contract-types";
 export type StorageHash =
-  StorageHashBase<"2f08f3d85c444fc37c64ae0b5191470d1f989efca24bfc824719f28eab04da80">;
+  StorageHashBase<"86b1b683a86b0fe747efbaf28f1e413944bb2daaa62105e0778bf606d56d91fa">;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<"acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310">;
@@ -312,8 +312,8 @@ export type TypeMaps = TypeMapsType<
 type ContractBase = Omit<
   ContractType<{
     readonly namespaces: {
-      readonly __unbound__: {
-        readonly id: "__unbound__";
+      readonly unbound: {
+        readonly id: "unbound";
         readonly kind: "postgres-unbound-schema";
         readonly entries: { readonly table: {} };
       };

@@ -92,7 +92,7 @@ describe("PSL lane parity", () => {
 
   it("reports PSL_UNRESOLVED_REFERENCE naming ltree when the extension is not composed", async () => {
     await expect(emit("no-ext.config.ts")).rejects.toMatchObject({
-      code: "CONTRACT.SOURCE_LOAD_FAILED",
+      code: "CONTRACT_SOURCE_INVALID",
     });
 
     let caught: unknown;

@@ -1,6 +1,6 @@
 import { computeMigrationHash } from "@prisma/orm-toolchain/migration-tools/hash";
 import { assertDescriptorSelfConsistency } from "@prisma/orm-toolchain/migration-tools/spaces";
-import { UNBOUND_NAMESPACE_ID } from "@prisma/orm-framework/components/ir";
+import { UNBOUND_NAMESPACE_ID } from "@prisma/orm-framework/contract";
 import { normalizeSqlStorage } from "@prisma/orm-family-sql/contract/normal-form";
 import { describe, expect, it } from "vite-plus/test";
 import searchPathInstallOps from "../migrations/20261111T1908_install_ltree_on_search_path/ops.json" with { type: "json" };
