@@ -33,6 +33,7 @@ const ltreeControlPlaneHooks: CodecControlHooks = {
 };
 
 const ltreeContractSpace = contractSpaceFromJson<Contract<SqlStorage>>({
+  spaceId: LTREE_SPACE_ID,
   contractJson,
   migrations: [
     {

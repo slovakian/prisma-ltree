@@ -6,7 +6,7 @@ import type {
   CollectionMethodModelType,
 } from "@prisma/orm-family-sql/relational-core/collection-methods";
 import { blindCast } from "@prisma/orm-framework/utils/casts";
-import { InternalError } from "@prisma/orm-framework/utils/internal-error";
+import { InvariantError } from "@prisma/orm-framework/utils/invariant-error";
 import type { Ltree } from "../types/codec-types";
 import { LTREE_CODEC_ID } from "./constants";
 
@@ -62,7 +62,7 @@ function fieldOf(model: unknown, field: string): HierarchyField {
     "an ltree field of the ORM model accessor has hierarchy operators"
   >(model)[field];
   if (accessor === undefined) {
-    throw new InternalError(`The model accessor has no ltree field "${field}".`);
+    throw new InvariantError(`The model accessor has no ltree field "${field}".`);
   }
   return accessor;
 }

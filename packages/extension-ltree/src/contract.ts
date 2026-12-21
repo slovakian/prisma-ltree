@@ -1,5 +1,11 @@
 import { assembleDataTypes } from "@prisma/orm-framework/components/codec";
-import { defineContract, extension, unbound } from "@prisma/orm-postgres/contract-builder";
+import {
+  defineContract,
+  extension,
+  postgres15,
+  postgresDriver,
+  unbound,
+} from "@prisma/orm-postgres/contract-builder";
 import { assemblePostgresCodecRegistryWithBuiltins } from "@prisma/orm-target-postgres/target/codecs";
 import { postgresDataTypes } from "@prisma/orm-target-postgres/target/data-types";
 import type { Temporal } from "temporal-spec";
@@ -19,21 +25,24 @@ const codecLookup = assemblePostgresCodecRegistryWithBuiltins(
   dataTypeLookup,
 );
 
-export const contract = defineContract({ codecLookup, dataTypeLookup }, () => ({
-  databaseTypes: {
-    [LTREE_NATIVE_TYPE]: {
-      kind: "codec-instance",
-      codecId: LTREE_CODEC_ID,
-      typeParams: {},
+export const contract = defineContract(
+  { requiredCapabilities: [...postgres15, ...postgresDriver], codecLookup, dataTypeLookup },
+  () => ({
+    databaseTypes: {
+      [LTREE_NATIVE_TYPE]: {
+        kind: "codec-instance",
+        codecId: LTREE_CODEC_ID,
+        typeParams: {},
+      },
+      [LTREE_ARRAY_STORAGE_TYPE]: {
+        kind: "codec-instance",
+        codecId: LTREE_ARRAY_CODEC_ID,
+        typeParams: {},
+      },
     },
-    [LTREE_ARRAY_STORAGE_TYPE]: {
-      kind: "codec-instance",
-      codecId: LTREE_ARRAY_CODEC_ID,
-      typeParams: {},
-    },
-  },
-  models: {},
-  entities: [extension("ltree", { namespace: unbound })],
-}));
+    models: {},
+    entities: [extension("ltree", { namespace: unbound })],
+  }),
+);
 
 export default contract;

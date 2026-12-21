@@ -1,4 +1,4 @@
-import { defineContract } from "@prisma/orm-postgres/contract-builder";
+import { defineContract, postgres15, postgresDriver } from "@prisma/orm-postgres/contract-builder";
 import type { Temporal } from "temporal-spec";
 import ltree from "prisma-ltree/pack";
 
@@ -10,6 +10,7 @@ export type { Temporal };
 export const contract = defineContract(
   {
     extensions: { ltree },
+    requiredCapabilities: [...postgres15, ...postgresDriver],
   },
   ({ field, model, type, gen }) => {
     // Single ltree path. Resolves to codec `pg/ltree@1`, data type `ltree/ltree`.

@@ -1,9 +1,10 @@
 {
+  "formatVersion": 1,
   "from": null,
-  "to": "5842622c2779cd02acd640ab4a5c8979fc94a2af8ed034222391fbd4f7cb3706",
+  "to": "6d319f19c4556e959c3d88de382b5fd98c1bc93d21b12b68b413b2938d5691fb",
   "providedInvariants": [
     "ltree:install-ltree-v1"
   ],
   "createdAt": "2026-06-19T21:42:51.612Z",
-  "migrationHash": "b6a76ceffc9e133502c15ed26100f9056aa259a6e330547a2490f765509b38d3"
+  "migrationHash": "986ff18ea0f19e2d2bee249529e34ce7798d381d29e7eda41ff9aa0db6efa45c"
 }

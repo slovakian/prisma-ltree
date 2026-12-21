@@ -25,11 +25,11 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'fdc2b560d5074fbe4bf9b64520754d5cd0c42095cfaed234013fbe50f5f102d9'>;
+  StorageHashBase<'d3c62ac5e8b62d24cfcde7b89a7611845f893300e00fb78fd7e35782037bf646'>;
 export type ExecutionHash =
-  ExecutionHashBase<'21ae50faa9b7f351acd36d70398e24ff6d5c92eb08cfda85753524a43fa74f75'>;
+  ExecutionHashBase<'95ce444146002c55cebc38c71b11a031d368fabf66daaf4839345f2e2d022965'>;
 export type ProfileHash =
-  ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
+  ProfileHashBase<'231c2ed16fb95a6db0d60c79d6d22e4e358bdcb142e3c1a602171d0d2ad71f86'>;
 
 export type CodecTypes = PgTypes & LtreeTypes;
 export type LaneCodecTypes = CodecTypes;
@@ -501,35 +501,25 @@ type ContractBase = Omit<
       };
     };
   };
-  readonly capabilities: {
-    readonly postgres: {
-      readonly distinctOn: true;
-      readonly forKeyShare: true;
-      readonly forNoKeyUpdate: true;
-      readonly jsonAgg: true;
-      readonly lateral: true;
-      readonly limit: true;
-      readonly 'ltree.path': true;
-      readonly orderBy: true;
-      readonly returning: true;
-    };
-    readonly sql: {
-      readonly checkConstraint: true;
-      readonly defaultInInsert: true;
-      readonly enums: true;
-      readonly forShare: true;
-      readonly forUpdate: true;
-      readonly insertOnConflictSkip: true;
-      readonly insertOnConflictTarget: true;
-      readonly insertOnConflictWithoutTarget: true;
-      readonly lateral: true;
-      readonly lockNowait: true;
-      readonly lockOf: true;
-      readonly lockSkipLocked: true;
-      readonly returning: true;
-      readonly scalarList: true;
-    };
-  };
+  readonly requiredCapabilities: readonly (
+    | 'db.checkConstraint'
+    | 'db.defaultInInsert'
+    | 'db.distinctOn'
+    | 'db.forKeyShare'
+    | 'db.forNoKeyUpdate'
+    | 'db.forShare'
+    | 'db.forUpdate'
+    | 'db.insertOnConflictSkip'
+    | 'db.insertOnConflictTarget'
+    | 'db.insertOnConflictWithoutTarget'
+    | 'db.lateral'
+    | 'db.lockNowait'
+    | 'db.lockOf'
+    | 'db.lockSkipLocked'
+    | 'db.ltree.path'
+    | 'db.returning'
+    | 'db.scalarList'
+  )[];
   readonly extensions: {
     readonly ltree: {
       readonly capabilities: { readonly postgres: { readonly 'ltree.path': true } };

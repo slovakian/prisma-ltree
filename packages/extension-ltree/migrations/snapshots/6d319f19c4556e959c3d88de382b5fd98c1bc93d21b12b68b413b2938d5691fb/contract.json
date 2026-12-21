@@ -4,34 +4,24 @@
     "regenerate": "To regenerate, run: prisma-next contract emit",
     "warning": "⚠️  GENERATED FILE - DO NOT EDIT"
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "defaultInInsert": true,
-      "enums": true,
-      "lateral": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.lateral",
+    "db.returning",
+    "db.scalarList"
+  ],
   "domain": { "namespaces": { "public": { "models": {} } } },
   "extensions": {},
+  "formatVersion": 1,
   "meta": {},
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "fecd93256c61370ee1f76583ffac0876890b6efb0fc1fe029ff49aa09b8a329f",
   "roots": {},
-  "schemaVersion": "1",
   "storage": {
     "namespaces": {
       "public": { "entries": { "table": {} }, "id": "public", "kind": "postgres-schema" }
     },
-    "storageHash": "5842622c2779cd02acd640ab4a5c8979fc94a2af8ed034222391fbd4f7cb3706",
+    "storageHash": "6d319f19c4556e959c3d88de382b5fd98c1bc93d21b12b68b413b2938d5691fb",
     "types": {
       "ltree": { "codecId": "pg/ltree@1", "dataType": "ltree/ltree", "kind": "codec-instance" },
       "ltreeArray": {

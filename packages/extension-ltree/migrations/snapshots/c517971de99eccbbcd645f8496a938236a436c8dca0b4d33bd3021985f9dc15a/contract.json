@@ -4,39 +4,29 @@
     "regenerate": "To regenerate, run: prisma contract emit",
     "warning": "⚠️  GENERATED FILE - DO NOT EDIT"
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictWithoutTarget": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictWithoutTarget",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.returning",
+    "db.scalarList"
+  ],
   "domain": { "namespaces": { "public": { "models": {} } } },
   "extensions": {},
+  "formatVersion": 1,
   "meta": {},
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "16d150e74372e3cf7b4a7f9529b3d447f58d14ff782342b443a20ac064fa1432",
   "roots": {},
-  "schemaVersion": "1",
   "storage": {
     "namespaces": {
       "public": {
@@ -48,7 +38,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "150f76958e7b1802cb3fb17b2792759d19e6aedf01f5fffa5f77565a2afe4582",
+    "storageHash": "c517971de99eccbbcd645f8496a938236a436c8dca0b4d33bd3021985f9dc15a",
     "types": {
       "ltree": { "codecId": "pg/ltree@1", "dataType": "ltree/ltree", "kind": "codec-instance" },
       "ltreeArray": {

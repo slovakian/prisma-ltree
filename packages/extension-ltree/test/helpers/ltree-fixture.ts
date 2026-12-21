@@ -1,4 +1,4 @@
-import type { PostgresContract } from "@prisma/orm-target-postgres/adapter/types";
+import type { PostgresContract } from "@prisma/orm-target-postgres/target/types";
 import { UNBOUND_DOMAIN_NAMESPACE_ID } from "@prisma/orm-framework/contract/types";
 import { UNBOUND_NAMESPACE_ID } from "@prisma/orm-framework/components/ir";
 import type { AnyExpression, LoweredStatement } from "@prisma/orm-family-sql/relational-core/ast";
@@ -18,7 +18,8 @@ export function createLtreeContract(): PostgresContract {
     targetFamily: "sql",
     profileHash: "test-profile",
     roots: {},
-    capabilities: {},
+    formatVersion: 1,
+    requiredCapabilities: [],
     extensions: {},
     meta: {},
     storage: {
