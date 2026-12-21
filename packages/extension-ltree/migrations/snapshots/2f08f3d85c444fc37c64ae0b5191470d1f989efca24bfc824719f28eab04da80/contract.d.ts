@@ -3,45 +3,38 @@
 // To regenerate, run: prisma contract emit
 import type {
   CodecTypes as PgTypes,
-  ParameterizedOutputTypesForTypeParams as PgParameterizedOutputTypes,
-} from "@prisma/orm-postgres/target/codec-types";
-import type { QueryOperationTypes as PgTargetQueryOps } from "@prisma/orm-postgres/target/operation-types";
-
-import type {
   ColumnTypesFromStorage,
-  ContractWithTypeMaps,
-  RelationKeys,
-  TypeMaps as TypeMapsType,
-} from "@prisma/orm-postgres/family-contract/types";
-import type {
   Contract as ContractType,
+  ContractWithTypeMaps,
   ExecutionHashBase,
   FieldTypesFromDomain,
   NamespaceId,
+  ParameterizedOutputTypesForTypeParams as PgParameterizedOutputTypes,
   ProfileHashBase,
+  QueryOperationTypes as PgTargetQueryOps,
+  RelationKeys,
   StorageHashBase,
-} from "@prisma/orm-postgres/contract/types";
-
+  TypeMaps as TypeMapsType,
+} from "@prisma/orm-postgres/contract-types";
 export type StorageHash =
   StorageHashBase<"2f08f3d85c444fc37c64ae0b5191470d1f989efca24bfc824719f28eab04da80">;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
-  ProfileHashBase<"c4ea7b464fbd380028d4fdb59a4b20f2d09a0b475b609fa7185c67e75ddfe650">;
-
+  ProfileHashBase<"acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310">;
 export type CodecTypes = PgTypes;
 export type LaneCodecTypes = CodecTypes;
 export type QueryOperationTypes = PgTargetQueryOps<CodecTypes>;
 export type AggregateTypes = {
   readonly avg: {
     readonly byCodec: {
-      readonly "pg/float@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/float4@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/float8@1": { readonly output: "pg/float8@1"; readonly nullable: true };
-      readonly "pg/int@1": { readonly output: "pg/float8@1"; readonly nullable: true };
+      readonly "pg/float@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/int2@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/int4@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/int8@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/int8number@1": { readonly output: "pg/float8@1"; readonly nullable: true };
+      readonly "pg/int@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/interval-string@1": {
         readonly output: "pg/interval-string@1";
         readonly nullable: true;
@@ -57,11 +50,11 @@ export type AggregateTypes = {
   };
   readonly avgDecimal: {
     readonly byCodec: {
-      readonly "pg/int@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "pg/int2@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "pg/int4@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "pg/int8@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "pg/int8number@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
+      readonly "pg/int@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "pg/numeric@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "pg/unboundedint@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
       readonly "sql/int@1": { readonly output: "pg/numeric@1"; readonly nullable: true };
@@ -86,15 +79,15 @@ export type AggregateTypes = {
         readonly nullable: true;
       };
       readonly "pg/enum@1": { readonly output: "pg/enum@1"; readonly nullable: true };
-      readonly "pg/float@1": { readonly output: "pg/float@1"; readonly nullable: true };
       readonly "pg/float4@1": { readonly output: "pg/float4@1"; readonly nullable: true };
       readonly "pg/float8@1": { readonly output: "pg/float8@1"; readonly nullable: true };
+      readonly "pg/float@1": { readonly output: "pg/float@1"; readonly nullable: true };
       readonly "pg/inet@1": { readonly output: "pg/inet@1"; readonly nullable: true };
-      readonly "pg/int@1": { readonly output: "pg/int@1"; readonly nullable: true };
       readonly "pg/int2@1": { readonly output: "pg/int2@1"; readonly nullable: true };
       readonly "pg/int4@1": { readonly output: "pg/int4@1"; readonly nullable: true };
       readonly "pg/int8@1": { readonly output: "pg/int8@1"; readonly nullable: true };
       readonly "pg/int8number@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
+      readonly "pg/int@1": { readonly output: "pg/int@1"; readonly nullable: true };
       readonly "pg/interval-string@1": {
         readonly output: "pg/interval-string@1";
         readonly nullable: true;
@@ -160,15 +153,15 @@ export type AggregateTypes = {
         readonly nullable: true;
       };
       readonly "pg/enum@1": { readonly output: "pg/enum@1"; readonly nullable: true };
-      readonly "pg/float@1": { readonly output: "pg/float@1"; readonly nullable: true };
       readonly "pg/float4@1": { readonly output: "pg/float4@1"; readonly nullable: true };
       readonly "pg/float8@1": { readonly output: "pg/float8@1"; readonly nullable: true };
+      readonly "pg/float@1": { readonly output: "pg/float@1"; readonly nullable: true };
       readonly "pg/inet@1": { readonly output: "pg/inet@1"; readonly nullable: true };
-      readonly "pg/int@1": { readonly output: "pg/int@1"; readonly nullable: true };
       readonly "pg/int2@1": { readonly output: "pg/int2@1"; readonly nullable: true };
       readonly "pg/int4@1": { readonly output: "pg/int4@1"; readonly nullable: true };
       readonly "pg/int8@1": { readonly output: "pg/int8@1"; readonly nullable: true };
       readonly "pg/int8number@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
+      readonly "pg/int@1": { readonly output: "pg/int@1"; readonly nullable: true };
       readonly "pg/interval-string@1": {
         readonly output: "pg/interval-string@1";
         readonly nullable: true;
@@ -227,14 +220,14 @@ export type AggregateTypes = {
   };
   readonly sum: {
     readonly byCodec: {
-      readonly "pg/float@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/float4@1": { readonly output: "pg/float4@1"; readonly nullable: true };
       readonly "pg/float8@1": { readonly output: "pg/float8@1"; readonly nullable: true };
-      readonly "pg/int@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
+      readonly "pg/float@1": { readonly output: "pg/float8@1"; readonly nullable: true };
       readonly "pg/int2@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
       readonly "pg/int4@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
       readonly "pg/int8@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
       readonly "pg/int8number@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
+      readonly "pg/int@1": { readonly output: "pg/int8number@1"; readonly nullable: true };
       readonly "pg/interval-string@1": {
         readonly output: "pg/interval-string@1";
         readonly nullable: true;
@@ -254,11 +247,11 @@ export type AggregateTypes = {
   };
   readonly sumBigInt: {
     readonly byCodec: {
-      readonly "pg/int@1": { readonly output: "pg/int8@1"; readonly nullable: true };
       readonly "pg/int2@1": { readonly output: "pg/int8@1"; readonly nullable: true };
       readonly "pg/int4@1": { readonly output: "pg/int8@1"; readonly nullable: true };
       readonly "pg/int8@1": { readonly output: "pg/unboundedint@1"; readonly nullable: true };
       readonly "pg/int8number@1": { readonly output: "pg/unboundedint@1"; readonly nullable: true };
+      readonly "pg/int@1": { readonly output: "pg/int8@1"; readonly nullable: true };
       readonly "pg/unboundedint@1": {
         readonly output: "pg/unboundedint@1";
         readonly nullable: true;
@@ -273,7 +266,6 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
     : CodecTypes[CodecId]["json"]
   : Encoded;
 type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
-
 type FieldTypeOverrides = {};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase["domain"]["namespaces"],
@@ -306,13 +298,8 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
   ColumnTypeOverrides,
   "input"
 >;
-
 export namespace Models {}
-
-export declare const models: {
-  public: {};
-};
-
+export declare const models: { public: {} };
 export type TypeMaps = TypeMapsType<
   CodecTypes,
   QueryOperationTypes,
@@ -322,7 +309,6 @@ export type TypeMaps = TypeMapsType<
   StorageColumnInputTypes,
   AggregateTypes
 >;
-
 type ContractBase = Omit<
   ContractType<{
     readonly namespaces: {
@@ -359,13 +345,10 @@ type ContractBase = Omit<
   readonly targetFamily: "sql";
   readonly roots: Record<string, never>;
   readonly domain: {
-    readonly namespaces: {
-      readonly public: {
-        readonly models: Record<string, never>;
-      };
-    };
+    readonly namespaces: { readonly public: { readonly models: Record<string, never> } };
   };
   readonly requiredCapabilities: readonly (
+    | "conn.interactiveTransactions"
     | "db.checkConstraint"
     | "db.defaultInInsert"
     | "db.distinctOn"
@@ -376,10 +359,13 @@ type ContractBase = Omit<
     | "db.insertOnConflictSkip"
     | "db.insertOnConflictTarget"
     | "db.insertOnConflictWithoutTarget"
+    | "db.jsonAgg"
+    | "db.jsonAggWithoutTruncation"
     | "db.lateral"
     | "db.lockNowait"
     | "db.lockOf"
     | "db.lockSkipLocked"
+    | "db.outerReferencesInDerivedTables"
     | "db.returning"
     | "db.scalarList"
   )[];
@@ -387,7 +373,5 @@ type ContractBase = Omit<
   readonly meta: {};
   readonly profileHash: ProfileHash;
 };
-
 export type Contract = ContractWithTypeMaps<ContractBase, TypeMaps>;
-
 export type Namespaces = Contract["storage"]["namespaces"];
