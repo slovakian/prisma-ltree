@@ -3,6 +3,7 @@ import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
 
 import { DocsMarkdown } from "@/components/markdown/docs-markdown";
+import { OfficialLtreeNotice } from "@/components/official-ltree-notice";
 import { getDocsPage, getDocsPageTree } from "@/lib/docs/content";
 import { baseOptions } from "@/lib/layout.shared";
 
@@ -46,6 +47,7 @@ function Page() {
   return (
     <DocsLayout {...baseOptions()} tree={data.pageTree}>
       <DocsPage toc={data.toc}>
+        <OfficialLtreeNotice className="mb-6" />
         <DocsTitle>{data.title}</DocsTitle>
         {data.description ? <DocsDescription>{data.description}</DocsDescription> : null}
         <DocsBody>

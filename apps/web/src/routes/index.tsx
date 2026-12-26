@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CodeBlock } from "@/components/code-block";
 import { LtreeDemo } from "@/components/home/ltree-demo";
 import { InstallCommand } from "@/components/install-command";
+import { OfficialLtreeNotice } from "@/components/official-ltree-notice";
 import { Button } from "@/components/ui/button";
 import { homeCodeBlocks } from "@/lib/home-code-samples";
 import { demoCodeBlocks } from "@/lib/ltree-demo-data";
@@ -116,6 +117,8 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function Home() {
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-6 py-16 md:py-24">
+      <OfficialLtreeNotice className="mb-10" />
+
       {/* Hero */}
       <header className="border-b border-border pb-12">
         <p className="text-xs tracking-widest text-muted-foreground uppercase">

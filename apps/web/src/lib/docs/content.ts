@@ -196,11 +196,14 @@ export function slugsToMarkdownPath(slugs: string[]) {
   };
 }
 
+const OFFICIAL_LTREE_NOTICE_MARKDOWN = `> **Prisma now ships official ltree support.** Use [Prisma's official PostgreSQL ltree pack](https://www.prisma.io/extensions/postgres-ltree) in \`@prisma/orm-postgres-contrib\` on Prisma ORM 8.0.1 and later. See the [official ltree README](https://github.com/prisma/orm/blob/main/packages/3-extensions/ltree/README.md). Official support covers a scalar \`ltree\` column, \`ltree.Ltree\`, \`isAncestorOf\`, \`isDescendantOf\`, \`matchesLquery\`, \`matchesLtxtquery\`, \`nlevel\`, \`subpath\`, \`subltree\`, \`lca\`, and GiST indexes. This repository still documents extra APIs the official pack does not cover: \`matchesLqueryArray\`, \`indexOf\`, \`concat\`, \`concatText\`, \`prependText\`, \`toText\`, \`toLtree\`, \`ltree[]\` columns and operators, and \`using\` descendant and ancestor helpers. Jason plans to archive this repository soon.`;
+
 export function getDocsMarkdownText(page: DocsPage): string {
   const { body } = splitFrontmatter(page.source);
+  const notice = page.url === "/docs" ? `${OFFICIAL_LTREE_NOTICE_MARKDOWN}\n\n` : "";
   return `# ${page.document.meta.title} (${page.url})
 
-${body.trim()}`;
+${notice}${body.trim()}`;
 }
 
 export function buildLlmsIndex(): string {
