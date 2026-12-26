@@ -1,5 +1,14 @@
 # prisma-ltree
 
+> [!IMPORTANT]
+> Prisma now ships official ltree support in [`@prisma/orm-postgres-contrib`](https://www.prisma.io/extensions/postgres-ltree) for Prisma ORM 8.0.1 and later. Read the [official ltree README](https://github.com/prisma/orm/blob/main/packages/3-extensions/ltree/README.md).
+>
+> The official pack covers a scalar `ltree` column, `ltree.Ltree`, `isAncestorOf`, `isDescendantOf`, `matchesLquery`, `matchesLtxtquery`, `nlevel`, `subpath`, `subltree`, `lca`, and GiST indexes.
+>
+> This repository still documents extra typed APIs the official pack does not cover: `matchesLqueryArray`, `indexOf`, `concat`, `concatText`, `prependText`, `toText`, `toLtree`, `ltree[]` columns and operators, and the `using` descendant and ancestor helpers.
+>
+> Jason plans to archive this repository soon.
+
 [![npm](https://img.shields.io/npm/v/prisma-ltree.svg)](https://www.npmjs.com/package/prisma-ltree)
 [![CI](https://github.com/slovakian/prisma-ltree/actions/workflows/ci.yml/badge.svg)](https://github.com/slovakian/prisma-ltree/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
